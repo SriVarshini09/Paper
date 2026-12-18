@@ -1,0 +1,56 @@
+{
+  "id": "ieee",
+  "name": "IEEE Conference / Transactions",
+  "shortName": "IEEE",
+  "family": "ieee",
+  "description": "IEEEtran two-column format: US Letter, 10 pt Times, numeric IEEE-style citations and Index Terms.",
+  "guidelinesUrl": "https://www.ieee.org/conferences/publishing/templates.html",
+  "notes": [
+    "Page limits differ per conference (commonly 6 pages plus up to 2 paid over-length pages, references included). Verify the limit in the current call for papers.",
+    "Most IEEE conferences use single-blind review; some (e.g. several ML/vision venues) are double-blind. Turn on blind mode when the CFP requires it.",
+    "IEEE Transactions use the same class with the journal option; abstracts must be a single paragraph of 150-250 words."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 0.75, "bottom": 1, "left": 0.625, "right": 0.625 },
+    "marginToleranceIn": 0.15,
+    "columns": 2
+  },
+  "font": { "families": ["times"], "sizePt": 10, "sizeTolerancePt": 0 },
+  "limits": {
+    "abstractWordsMax": 250,
+    "totalPagesMax": 8,
+    "excludeReferences": false,
+    "excludeAppendix": false
+  },
+  "citationStyle": "ieee",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Related Work", "aliases": ["related work", "background", "literature review", "prior work", "state of the art"], "level": "recommended" },
+    { "id": "methodology", "label": "Methodology", "aliases": ["method", "methodology", "approach", "proposed", "model", "system design", "architecture"], "level": "required" },
+    { "id": "experiments", "label": "Experiments / Results", "aliases": ["experiment", "evaluation", "results", "simulation"], "level": "required" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "concluding remarks", "summary"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "single",
+  "aiDisclosure": {
+    "publisher": "ieee",
+    "required": true,
+    "placement": "Acknowledgments section: identify the AI system used, the sections of the article that use AI-generated content, and the level of use."
+  },
+  "extras": { "keywordsRequired": true },
+  "wordsPerPage": 900,
+  "latex": {
+    "documentclass": "IEEEtran",
+    "classOptions": ["conference"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "cite",
+    "authorYear": false,
+    "bibStyle": "IEEEtran",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "times", "mathptmx", "newtxtext", "natbib", "biblatex", "titlesec", "multicol", "setspace", "fancyhdr"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "ieee" }
+}

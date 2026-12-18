@@ -1,0 +1,84 @@
+/* Syntax colours (light) */
+.cm-editor .tok-keyword { color: oklch(0.48 0.16 300); }
+.cm-editor .tok-def { color: oklch(0.45 0.13 255); }
+.cm-editor .tok-atom { color: oklch(0.5 0.14 30); }
+.cm-editor .tok-number { color: oklch(0.52 0.13 55); }
+.cm-editor .tok-string { color: oklch(0.5 0.12 150); }
+.cm-editor .tok-comment { color: oklch(0.6 0.02 250); font-style: italic; }
+.cm-editor .tok-heading { color: oklch(0.38 0.12 262); font-weight: 650; }
+.cm-editor .tok-strong { font-weight: 700; }
+.cm-editor .tok-em { font-style: italic; }
+.cm-editor .tok-link { color: oklch(0.5 0.15 200); }
+.cm-editor .tok-meta { color: oklch(0.55 0.1 80); }
+.cm-editor .tok-prop { color: oklch(0.5 0.1 230); }
+.cm-editor .tok-bracket { color: oklch(0.55 0.03 260); }
+.cm-editor .tok-var { color: oklch(0.42 0.1 280); }
+.cm-editor .tok-escape { color: oklch(0.55 0.12 20); }
+.cm-editor .tok-list { color: oklch(0.5 0.13 262); font-weight: 600; }
+.cm-editor .tok-invalid { color: var(--destructive); }
+
+/* Syntax colours (dark) */
+.dark .cm-editor .tok-keyword { color: oklch(0.78 0.13 300); }
+.dark .cm-editor .tok-def { color: oklch(0.78 0.11 250); }
+.dark .cm-editor .tok-atom { color: oklch(0.78 0.12 35); }
+.dark .cm-editor .tok-number { color: oklch(0.82 0.12 70); }
+.dark .cm-editor .tok-string { color: oklch(0.8 0.12 150); }
+.dark .cm-editor .tok-comment { color: oklch(0.62 0.02 250); }
+.dark .cm-editor .tok-heading { color: oklch(0.82 0.1 255); }
+.dark .cm-editor .tok-link { color: oklch(0.8 0.11 200); }
+.dark .cm-editor .tok-meta { color: oklch(0.82 0.1 85); }
+.dark .cm-editor .tok-prop { color: oklch(0.8 0.08 230); }
+.dark .cm-editor .tok-bracket { color: oklch(0.7 0.03 260); }
+.dark .cm-editor .tok-var { color: oklch(0.8 0.08 280); }
+.dark .cm-editor .tok-escape { color: oklch(0.78 0.12 25); }
+.dark .cm-editor .tok-list { color: oklch(0.8 0.1 255); }
+
+/* Line highlights */
+.cm-editor .cm-hl-proposal { background: color-mix(in oklch, var(--warning) 16%, transparent); box-shadow: inset 3px 0 0 var(--warning); }
+.cm-editor .cm-hl-comment { background: color-mix(in oklch, var(--primary) 10%, transparent); box-shadow: inset 3px 0 0 var(--primary); }
+.cm-editor .cm-hl-flash { animation: pf-flash 1.6s ease-out; }
+@keyframes pf-flash {
+  from { background: color-mix(in oklch, var(--primary) 30%, transparent); }
+  to { background: transparent; }
+}
+
+/* Lint */
+.cm-editor .cm-lint-marker-error { content: none; }
+.cm-editor .cm-diagnostic { padding: 6px 10px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 12.5px; max-width: 520px; }
+.cm-editor .cm-diagnosticAction {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+/* Visual (live preview) mode */
+.cm-editor .cm-visual { font-family: var(--font-source-serif), Georgia, serif; font-size: 15.5px; line-height: 1.75; }
+.cm-editor .cm-visual .cm-line { padding: 0 24px; }
+.cm-editor .cm-vis-h { font-weight: 650; color: var(--foreground); }
+.cm-editor .cm-vis-h1 { font-size: 1.45em; padding-top: 0.6em !important; }
+.cm-editor .cm-vis-h2 { font-size: 1.22em; padding-top: 0.4em !important; }
+.cm-editor .cm-vis-h3 { font-size: 1.08em; }
+.cm-editor .cm-vis-h4 { font-size: 1em; font-style: italic; }
+.cm-editor .cm-vis-bold { font-weight: 700; }
+.cm-editor .cm-vis-italic { font-style: italic; }
+.cm-editor .cm-vis-mono { font-family: var(--font-geist-mono), monospace; font-size: 0.9em; }
+.cm-editor .cm-vis-dim { opacity: 0.45; font-size: 0.85em; }
+.cm-editor .cm-vis-typst-math { color: oklch(0.5 0.13 300); font-style: italic; }
+.cm-editor .cm-vis-math { padding: 0 2px; }
+.cm-editor .cm-vis-math-display { display: inline-block; width: 100%; text-align: center; }
+.cm-editor .cm-vis-chip {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 0 6px;
+  margin: 0 1px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.78em;
+  line-height: 1.5;
+  vertical-align: 0.08em;
+}
+.cm-editor .cm-vis-chip-cite { background: color-mix(in oklch, var(--primary) 14%, transparent); color: var(--primary); }
+.cm-editor .cm-vis-chip-ref { background: color-mix(in oklch, var(--success) 16%, transparent); color: var(--success); }
+.cm-editor .cm-vis-chip-label { background: var(--muted); color: var(--muted-foreground); }

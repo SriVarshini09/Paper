@@ -1,0 +1,62 @@
+# Full stack: web app + PostgreSQL + sandboxed compiler.
+#   cp .env.example .env   # fill BETTER_AUTH_SECRET, ENCRYPTION_KEY, COMPILER_TOKEN (and AI / Stripe keys)
+#   docker compose up --build
+# The compiler is reachable only from the internal network; it never gets internet access.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: paperforge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paperforge_dev}
+      POSTGRES_DB: paperforge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperforge"]
+      interval: 5s
+      retries: 10
+    networks: [internal]
+
+  compiler:
+    build: ./services/compiler
+    environment:
+      COMPILER_TOKEN: ${COMPILER_TOKEN:?set COMPILER_TOKEN in .env}
+      COMPILER_CONCURRENCY: "2"
+    read_only: true
+    tmpfs:
+      - /jobs:rw,uid=10001,gid=10001,mode=0700,size=1g
+      - /tmp:rw,size=256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 3g
+    networks: [sandbox]
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://paperforge:${POSTGRES_PASSWORD:-paperforge_dev}@db:5432/paperforge
+      COMPILER_URL: http://compiler:8080
+      LOCAL_STORAGE_DIR: /data/storage
+    volumes:
+      - appdata:/data
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      compiler:
+        condition: service_started
+    networks: [internal, sandbox, public]
+
+networks:
+  internal:
+    internal: true
+  sandbox:
+    internal: true
+  public: {}
+
+volumes:
+  pgdata: {}
+  appdata: {}

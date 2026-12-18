@@ -1,0 +1,55 @@
+{
+  "id": "neurips",
+  "name": "NeurIPS / ICML",
+  "shortName": "NeurIPS",
+  "family": "ml",
+  "description": "Machine-learning conference format (NeurIPS layout): US Letter, single column 5.5 x 9 in text block, 10 pt Times, 9-page main body, mandatory paper checklist, double-blind.",
+  "notes": [
+    "PaperForge emulates the NeurIPS geometry with the article class. For submission, add the official neurips_20XX.sty from the current call for papers (PaperForge does not redistribute it).",
+    "ICML differs: two-column layout with an 8-page main body (references and appendices unlimited). Use a custom rulebook or verify against the current ICML call.",
+    "Page limits, checklist questions and LLM-use rules change every year. Verify against the current call for papers."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1.5, "right": 1.5 },
+    "marginToleranceIn": 0.15,
+    "columns": 1
+  },
+  "font": { "families": ["times"], "sizePt": 10, "sizeTolerancePt": 0 },
+  "limits": {
+    "mainPagesMax": 9,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "natbib-author-year",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Related Work", "aliases": ["related work", "background", "literature review", "prior work", "preliminaries"], "level": "recommended" },
+    { "id": "methodology", "label": "Method", "aliases": ["method", "methodology", "approach", "proposed", "model", "framework", "algorithm"], "level": "required" },
+    { "id": "experiments", "label": "Experiments", "aliases": ["experiment", "evaluation", "results", "empirical"], "level": "required" },
+    { "id": "limitations", "label": "Limitations", "aliases": ["limitation", "broader impact", "societal impact"], "level": "required" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "discussion", "concluding remarks"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "double",
+  "aiDisclosure": {
+    "publisher": "neurips",
+    "required": false,
+    "placement": "Describe LLM usage in the paper (e.g. the method section and the paper checklist) when it is an important, original or non-standard component of the research; editing-only use need not be declared."
+  },
+  "extras": { "checklistRequired": true, "broaderImpactRecommended": true },
+  "wordsPerPage": 650,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["10pt", "letterpaper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": true,
+    "bibStyle": "plainnat",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "times", "mathptmx", "natbib", "biblatex", "cite", "setspace", "multicol", "titlesec", "fancyhdr"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "chicago-author-date" }
+}

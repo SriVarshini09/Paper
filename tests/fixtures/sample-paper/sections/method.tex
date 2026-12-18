@@ -1,0 +1,8 @@
+\section{Method}
+\label{sec:method}
+Given queries $Q$ and keys $K$, dense attention computes
+\begin{equation}
+  \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d}}\right) V .
+  \label{eq:attn}
+\end{equation}
+Our router scores each key block and keeps the top $k$ blocks, so the cost of Equation~\eqref{eq:attn} drops from $O(n^2)$ to $O(nk)$.

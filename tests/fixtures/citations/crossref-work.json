@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": { "date-parts": [[2024, 5, 1]] },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 32,
+    "publisher": "ACM",
+    "content-domain": { "domain": ["dl.acm.org"], "crossmark-restriction": true },
+    "published-print": { "date-parts": [[2019, 7, 25]] },
+    "DOI": "10.1145/3292500.3330701",
+    "type": "proceedings-article",
+    "created": { "date-parts": [[2019, 7, 26]] },
+    "page": "2623-2631",
+    "source": "Crossref",
+    "is-referenced-by-count": 3500,
+    "title": ["Optuna: A Next-generation Hyperparameter Optimization Framework"],
+    "prefix": "10.1145",
+    "author": [
+      { "given": "Takuya", "family": "Akiba", "sequence": "first", "affiliation": [{ "name": "Preferred Networks, Inc." }] },
+      { "given": "Shotaro", "family": "Sano", "sequence": "additional", "affiliation": [] },
+      { "given": "Toshihiko", "family": "Yanase", "sequence": "additional", "affiliation": [] },
+      { "given": "Takeru", "family": "Ohta", "sequence": "additional", "affiliation": [] },
+      { "given": "Masanori", "family": "Koyama", "sequence": "additional", "affiliation": [] }
+    ],
+    "member": "320",
+    "container-title": ["Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining"],
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>The purpose of this study is to introduce new design-criteria for next-generation hyperparameter optimization software.</jats:p>",
+    "link": [{ "URL": "https://dl.acm.org/doi/pdf/10.1145/3292500.3330701", "content-type": "unspecified" }],
+    "issued": { "date-parts": [[2019, 7, 25]] },
+    "URL": "http://dx.doi.org/10.1145/3292500.3330701",
+    "published": { "date-parts": [[2019, 7, 25]] }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "arxiv",
+  "name": "arXiv Preprint",
+  "shortName": "arXiv",
+  "family": "arxiv",
+  "description": "Clean modern single-column preprint: US Letter, 1-inch margins, 11 pt Latin Modern, numbered natbib references, hyperlinked.",
+  "notes": [
+    "arXiv imposes no page or word limits, but submissions must compile with arXiv's TeX Live and include the .bbl or .bib files.",
+    "Generative AI tools cannot be listed as authors; authors take full responsibility for all content."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1, "right": 1 },
+    "marginToleranceIn": 0.25,
+    "columns": 1
+  },
+  "font": { "families": ["latin modern", "computer modern", "times", "palatino", "charter", "libertinus"], "sizePt": 11, "sizeTolerancePt": 1 },
+  "limits": {
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "natbib-numeric",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Related Work", "aliases": ["related work", "background", "literature review", "prior work"], "level": "recommended" },
+    { "id": "methodology", "label": "Methodology", "aliases": ["method", "methodology", "approach", "proposed", "model"], "level": "recommended" },
+    { "id": "experiments", "label": "Experiments / Results", "aliases": ["experiment", "evaluation", "results"], "level": "recommended" },
+    { "id": "limitations", "label": "Limitations", "aliases": ["limitation", "discussion"], "level": "recommended" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "concluding remarks", "summary"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "none",
+  "aiDisclosure": {
+    "publisher": "arxiv",
+    "required": false,
+    "placement": "Acknowledgments or Methods, following the reporting norms of your field."
+  },
+  "extras": {},
+  "wordsPerPage": 600,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["11pt", "letterpaper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": true,
+    "bibStyle": "plainnat",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "natbib", "biblatex", "cite"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "ieee" }
+}

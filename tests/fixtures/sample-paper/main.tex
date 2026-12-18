@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\title{Sparse Routing Improves Long-Context Retrieval in Small Language Models}
+\author{Ada Lovelace\thanks{Corresponding author: ada.lovelace@example.edu} \\ Analytical Engines Lab, Example University
+  \and Alan Turing \\ Institute for Computable Numbers}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-context retrieval remains difficult for small language models because attention cost grows quadratically with sequence length.
+We propose a sparse routing layer that selects a small set of key blocks per query, reducing memory use while preserving retrieval accuracy.
+On three long-document benchmarks our method matches dense attention at a fraction of the cost.
+In our previous work we showed that block selection can be learned end to end; here we extend it to retrieval.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Transformers \citep{vaswani2017attention} have become the dominant architecture for language modelling, and pre-trained encoders such as BERT \citep{devlin2019bert} set strong baselines for retrieval.
+Deep residual networks \citep{he2016deep} showed that very deep models can be trained reliably, a property we rely on when stacking routing layers.
+Section~\ref{sec:method} describes the method and Table~\ref{tab:results} summarises our results.
+
+\input{sections/method}
+
+\section{Experiments}
+\label{sec:experiments}
+We evaluate on three benchmarks with documents of up to 32k tokens.
+\begin{table}[t]
+  \centering
+  \caption{Retrieval accuracy and peak memory.}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Model & Accuracy & Memory (GB) \\
+    \midrule
+    Dense attention & 0.81 & 24.0 \\
+    Sparse routing (ours) & 0.82 & 6.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}
+Sparse routing keeps retrieval quality while cutting memory by almost four times.
+
+\section*{Acknowledgments}
+This work was supported by grant no. EX-2026-123 from the Example Science Foundation.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

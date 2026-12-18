@@ -1,0 +1,61 @@
+{
+  "id": "elsevier",
+  "name": "Elsevier Article (elsarticle)",
+  "shortName": "Elsevier",
+  "family": "elsevier",
+  "description": "Elsevier journal submission with elsarticle: single-column preprint (two-column final layouts accepted), highlights, keywords and numbered references.",
+  "notes": [
+    "Each Elsevier journal sets its own word, figure and reference limits and its own citation style (numbered or author-year). Check the journal's Guide for Authors.",
+    "Most journals require 3-5 highlights (max 85 characters each) and recommend a graphical abstract.",
+    "Elsevier accepts US Letter or A4 for submissions; the A4 preprint layout is used here."
+  ],
+  "page": {
+    "size": "a4",
+    "columns": 1,
+    "allowedColumns": [1, 2]
+  },
+  "font": { "families": ["computer modern", "latin modern", "times"], "sizePt": 12, "sizeTolerancePt": 2 },
+  "limits": {
+    "abstractWordsMax": 250,
+    "keywordsMin": 1,
+    "keywordsMax": 7,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "elsevier-num",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "methodology", "label": "Materials and Methods", "aliases": ["method", "methodology", "materials and methods", "approach", "experimental", "proposed"], "level": "required" },
+    { "id": "results", "label": "Results", "aliases": ["result", "experiment", "evaluation", "findings"], "level": "required" },
+    { "id": "discussion", "label": "Discussion", "aliases": ["discussion"], "level": "recommended" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "concluding remarks"], "level": "required" },
+    { "id": "competing", "label": "Declaration of Competing Interest", "aliases": ["competing interest", "conflict of interest", "declaration of interest"], "level": "recommended" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "single",
+  "aiDisclosure": {
+    "publisher": "elsevier",
+    "required": true,
+    "placement": "A separate section titled 'Declaration of generative AI and AI-assisted technologies in the writing process', placed directly before the References."
+  },
+  "extras": {
+    "highlightsRequired": true,
+    "graphicalAbstractRecommended": true,
+    "keywordsRequired": true,
+    "dataAvailabilityRequired": false
+  },
+  "wordsPerPage": 480,
+  "latex": {
+    "documentclass": "elsarticle",
+    "classOptions": ["preprint", "12pt", "a4paper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": true,
+    "bibStyle": "elsarticle-num",
+    "conflictingPackages": ["natbib", "biblatex", "cite", "geometry", "fullpage", "a4wide", "setspace", "multicol", "titlesec", "fancyhdr"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "elsevier-vancouver" }
+}

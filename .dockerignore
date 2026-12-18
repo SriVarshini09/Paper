@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.github
+.data
+.env
+.env.*
+!.env.example
+test-results
+coverage
+*.tsbuildinfo
+services/compiler/tests

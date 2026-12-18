@@ -1,0 +1,46 @@
+{
+  "id": "mla9",
+  "name": "MLA 9th Edition",
+  "shortName": "MLA 9",
+  "family": "mla",
+  "description": "MLA Handbook (9th ed.): US Letter, 1-inch margins, double-spaced 12 pt readable font, surname/page-number header, heading block, author-page citations and a Works Cited list.",
+  "notes": [
+    "MLA papers have no abstract or title page unless your instructor or journal requests one; an existing abstract is preserved as a source comment when auto-formatting.",
+    "Headings are optional in MLA; when used they should be consistent and unnumbered."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1, "right": 1 },
+    "marginToleranceIn": 0.1,
+    "columns": 1
+  },
+  "font": { "families": ["times", "georgia", "palatino", "calibri", "arial", "computer modern", "latin modern"], "sizePt": 12, "sizeTolerancePt": 0, "lineSpacing": 2 },
+  "limits": {
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "mla",
+  "requiredSections": [
+    { "id": "works-cited", "label": "Works Cited", "aliases": ["works cited", "references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "none",
+  "aiDisclosure": {
+    "publisher": "mla",
+    "required": true,
+    "placement": "Acknowledge functional uses of AI (e.g. editing, translation) in a note or the text, and cite any quoted or paraphrased AI-generated content in Works Cited."
+  },
+  "extras": { "runningHeadRequired": true },
+  "wordsPerPage": 275,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["12pt", "letterpaper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "biblatex",
+    "authorYear": true,
+    "bibStyle": "mla",
+    "conflictingPackages": ["natbib", "biblatex", "cite", "geometry", "fullpage", "a4wide", "setspace", "times", "mathptmx", "newtxtext", "multicol"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "modern-language-association" }
+}

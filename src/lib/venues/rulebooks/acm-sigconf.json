@@ -1,0 +1,55 @@
+{
+  "id": "acm-sigconf",
+  "name": "ACM SIGCONF (acmart)",
+  "shortName": "ACM",
+  "family": "acm",
+  "description": "ACM's acmart class in sigconf format: US Letter, two columns, Libertine/Libertinus, ACM-Reference-Format citations.",
+  "guidelinesUrl": "https://www.acm.org/publications/proceedings-template",
+  "notes": [
+    "Page limits are set by each SIG conference (commonly 8-12 pages excluding references). Verify against the current call for papers.",
+    "Many ACM conferences are double-blind: acmart's anonymous and review options are applied automatically in blind mode.",
+    "CCS concepts and rights-management blocks are required only for the camera-ready version."
+  ],
+  "page": {
+    "size": "letter",
+    "columns": 2
+  },
+  "font": { "families": ["libertine", "libertinus"], "sizePt": 9, "sizeTolerancePt": 1 },
+  "limits": {
+    "abstractWordsMax": 250,
+    "mainPagesMax": 10,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "acm",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Related Work", "aliases": ["related work", "background", "literature review", "prior work"], "level": "required" },
+    { "id": "methodology", "label": "Methodology", "aliases": ["method", "methodology", "approach", "proposed", "model", "system", "design"], "level": "required" },
+    { "id": "experiments", "label": "Evaluation / Results", "aliases": ["experiment", "evaluation", "results", "study", "findings"], "level": "required" },
+    { "id": "limitations", "label": "Limitations", "aliases": ["limitation", "threats to validity", "discussion"], "level": "recommended" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "concluding remarks", "future work"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "double",
+  "aiDisclosure": {
+    "publisher": "acm",
+    "required": true,
+    "placement": "Acknowledgments section (or a clearly labelled disclosure statement) describing which generative AI tools were used and how."
+  },
+  "extras": { "keywordsRequired": true },
+  "wordsPerPage": 1000,
+  "latex": {
+    "documentclass": "acmart",
+    "classOptions": ["sigconf"],
+    "blindClassOptions": ["anonymous", "review"],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": true,
+    "bibStyle": "ACM-Reference-Format",
+    "conflictingPackages": ["natbib", "biblatex", "cite", "hyperref", "geometry", "fullpage", "a4wide", "amsthm", "times", "mathptmx", "newtxtext", "newtxmath", "libertine", "libertinus", "titlesec", "setspace", "fancyhdr", "multicol"],
+    "predefinedEnvironments": ["theorem", "conjecture", "proposition", "lemma", "corollary", "example", "definition"]
+  },
+  "typst": { "bibStyle": "association-for-computing-machinery" }
+}

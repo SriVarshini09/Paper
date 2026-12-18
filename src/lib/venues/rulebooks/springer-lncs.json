@@ -1,0 +1,54 @@
+{
+  "id": "springer-lncs",
+  "name": "Springer LNCS",
+  "shortName": "LNCS",
+  "family": "springer",
+  "description": "Springer Lecture Notes in Computer Science (llncs class): A4, single column 12.2 x 19.3 cm text block, 10 pt, numeric splncs04 references.",
+  "notes": [
+    "Page limits are set per conference (full papers are commonly 12-16 pages including references). Verify against the current call for papers.",
+    "The llncs class controls margins; do not load geometry or change fonts.",
+    "Abstracts should be 150-250 words with 3-5 keywords."
+  ],
+  "page": {
+    "size": "a4",
+    "columns": 1
+  },
+  "font": { "families": ["computer modern", "latin modern", "times"], "sizePt": 10, "sizeTolerancePt": 0 },
+  "limits": {
+    "abstractWordsMax": 250,
+    "totalPagesMax": 16,
+    "keywordsMin": 3,
+    "excludeReferences": false,
+    "excludeAppendix": true
+  },
+  "citationStyle": "lncs",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Related Work", "aliases": ["related work", "background", "literature review", "prior work", "preliminaries"], "level": "recommended" },
+    { "id": "methodology", "label": "Methodology", "aliases": ["method", "methodology", "approach", "proposed", "model", "framework"], "level": "required" },
+    { "id": "experiments", "label": "Experiments / Results", "aliases": ["experiment", "evaluation", "results", "case study"], "level": "required" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "concluding remarks", "summary"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "single",
+  "aiDisclosure": {
+    "publisher": "springer-nature",
+    "required": true,
+    "placement": "Methods section (or a suitable alternative section). AI-assisted copy editing of human-written text does not need to be declared."
+  },
+  "extras": { "keywordsRequired": true },
+  "wordsPerPage": 420,
+  "latex": {
+    "documentclass": "llncs",
+    "classOptions": ["runningheads", "a4paper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "cite",
+    "authorYear": false,
+    "bibStyle": "splncs04",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "natbib", "biblatex", "setspace", "titlesec", "multicol", "fancyhdr", "amsthm"],
+    "predefinedEnvironments": ["theorem", "lemma", "corollary", "proposition", "definition", "example", "remark", "note", "problem", "property", "question", "solution", "case", "claim", "conjecture", "exercise", "proof"]
+  },
+  "typst": { "bibStyle": "springer-lecture-notes-in-computer-science" }
+}

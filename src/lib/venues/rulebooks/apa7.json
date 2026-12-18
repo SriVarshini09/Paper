@@ -1,0 +1,53 @@
+{
+  "id": "apa7",
+  "name": "APA 7th Edition",
+  "shortName": "APA 7",
+  "family": "apa",
+  "description": "APA Publication Manual (7th ed.) professional paper: US Letter, 1-inch margins, double-spaced, accessible 10-12 pt font, running head, APA author-date citations.",
+  "notes": [
+    "Accepted fonts include 12 pt Times New Roman, 11 pt Calibri, Arial or Georgia, 10 pt Lucida Sans Unicode and 10 pt Computer Modern.",
+    "Running heads are required for professional papers only; student papers may omit them.",
+    "Abstracts are typically limited to 250 words; journals may set lower limits."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1, "right": 1 },
+    "marginToleranceIn": 0.1,
+    "columns": 1
+  },
+  "font": { "families": ["times", "calibri", "arial", "georgia", "computer modern", "latin modern"], "sizePt": 11, "sizeTolerancePt": 1, "lineSpacing": 2 },
+  "limits": {
+    "abstractWordsMax": 250,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "apa",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "recommended" },
+    { "id": "methodology", "label": "Method", "aliases": ["method", "participants", "procedure", "materials"], "level": "required" },
+    { "id": "results", "label": "Results", "aliases": ["result", "findings"], "level": "required" },
+    { "id": "discussion", "label": "Discussion", "aliases": ["discussion", "conclusion", "general discussion"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references"], "level": "required" }
+  ],
+  "blindReview": "none",
+  "aiDisclosure": {
+    "publisher": "apa",
+    "required": true,
+    "placement": "Describe how the AI tool was used in the Method section (or a comparable section) and cite the tool as software in the reference list."
+  },
+  "extras": { "runningHeadRequired": true, "keywordsRequired": true },
+  "wordsPerPage": 275,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["12pt", "letterpaper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "biblatex",
+    "authorYear": true,
+    "bibStyle": "apa",
+    "conflictingPackages": ["natbib", "biblatex", "cite", "apacite", "geometry", "fullpage", "a4wide", "setspace", "times", "mathptmx", "newtxtext", "multicol"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "apa" }
+}

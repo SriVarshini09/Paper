@@ -1,0 +1,60 @@
+{
+  "id": "nature",
+  "name": "Nature / Science style",
+  "shortName": "Nature",
+  "family": "nature",
+  "description": "High-impact multidisciplinary journal style: referenced summary paragraph, word-capped main text, limited display items, Methods and Data availability statements, superscript numbered references.",
+  "notes": [
+    "Nature Articles target roughly 3,000 words of main text with a ~200-word summary, up to 6 display items and about 50 references. Science Research Articles allow ~4,500 words with a 125-word abstract. Adjust with a custom rulebook if you target Science.",
+    "Main-text word counts exclude the summary, Methods, references and figure legends.",
+    "Initial submissions are usually format-free; limits matter at revision. Verify against the journal's current guide to authors."
+  ],
+  "page": {
+    "size": "a4",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1, "right": 1 },
+    "marginToleranceIn": 0.25,
+    "columns": 1
+  },
+  "font": { "families": ["times", "arial", "helvetica", "computer modern", "latin modern"], "sizePt": 12, "sizeTolerancePt": 1 },
+  "limits": {
+    "abstractWordsMax": 200,
+    "mainWordsMax": 3000,
+    "displayItemsMax": 6,
+    "referencesMax": 50,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "nature",
+  "requiredSections": [
+    { "id": "abstract", "label": "Summary / Abstract", "aliases": ["abstract", "summary"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "recommended" },
+    { "id": "results", "label": "Results", "aliases": ["result", "findings"], "level": "required" },
+    { "id": "discussion", "label": "Discussion", "aliases": ["discussion"], "level": "required" },
+    { "id": "methods", "label": "Methods", "aliases": ["method", "materials and methods", "online methods"], "level": "required" },
+    { "id": "data-availability", "label": "Data availability", "aliases": ["data availability"], "level": "required" },
+    { "id": "code-availability", "label": "Code availability", "aliases": ["code availability"], "level": "recommended" },
+    { "id": "author-contributions", "label": "Author contributions", "aliases": ["author contribution"], "level": "recommended" },
+    { "id": "competing", "label": "Competing interests", "aliases": ["competing interest", "conflict of interest"], "level": "recommended" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography"], "level": "required" }
+  ],
+  "blindReview": "single",
+  "aiDisclosure": {
+    "publisher": "springer-nature",
+    "required": true,
+    "placement": "Methods section (or a suitable alternative section). LLMs cannot be listed as authors; AI-assisted copy editing need not be declared."
+  },
+  "extras": { "dataAvailabilityRequired": true },
+  "wordsPerPage": 550,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["12pt", "a4paper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": false,
+    "bibStyle": "unsrtnat",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "natbib", "biblatex", "cite", "setspace", "multicol"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "nature" }
+}

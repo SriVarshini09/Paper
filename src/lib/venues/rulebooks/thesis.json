@@ -1,0 +1,55 @@
+{
+  "id": "thesis",
+  "name": "Generic Thesis / Product Research Paper",
+  "shortName": "Thesis",
+  "family": "thesis",
+  "description": "General-purpose long-form research document: US Letter, 1-inch margins, 12 pt, 1.5 line spacing, title page, table of contents and author-year references.",
+  "notes": [
+    "Universities differ on margins (often 1.5 in on the binding edge), spacing and front matter. Build a custom rulebook from your graduate school's formatting guide.",
+    "Abstract limits follow the common 350-word dissertation convention."
+  ],
+  "page": {
+    "size": "letter",
+    "marginsIn": { "top": 1, "bottom": 1, "left": 1, "right": 1 },
+    "marginToleranceIn": 0.55,
+    "columns": 1
+  },
+  "font": { "families": ["latin modern", "computer modern", "times", "palatino", "charter", "georgia", "arial", "calibri"], "sizePt": 12, "sizeTolerancePt": 1, "lineSpacing": 1.5 },
+  "limits": {
+    "abstractWordsMax": 350,
+    "excludeReferences": true,
+    "excludeAppendix": true
+  },
+  "citationStyle": "natbib-author-year",
+  "requiredSections": [
+    { "id": "abstract", "label": "Abstract", "aliases": ["abstract", "executive summary"], "level": "required" },
+    { "id": "introduction", "label": "Introduction", "aliases": ["introduction"], "level": "required" },
+    { "id": "related", "label": "Literature Review", "aliases": ["literature review", "related work", "background", "prior work", "market analysis"], "level": "required" },
+    { "id": "methodology", "label": "Methodology", "aliases": ["method", "methodology", "approach", "research design", "product design"], "level": "required" },
+    { "id": "results", "label": "Results", "aliases": ["result", "experiment", "evaluation", "findings"], "level": "required" },
+    { "id": "discussion", "label": "Discussion", "aliases": ["discussion", "implications"], "level": "recommended" },
+    { "id": "limitations", "label": "Limitations", "aliases": ["limitation", "threats to validity"], "level": "recommended" },
+    { "id": "conclusion", "label": "Conclusion", "aliases": ["conclusion", "future work", "recommendations"], "level": "required" },
+    { "id": "references", "label": "References", "aliases": ["references", "bibliography", "works cited"], "level": "required" }
+  ],
+  "blindReview": "none",
+  "aiDisclosure": {
+    "publisher": "generic",
+    "required": true,
+    "placement": "A statement in the Acknowledgments or a dedicated 'Use of AI tools' section, following your institution's policy."
+  },
+  "extras": {},
+  "wordsPerPage": 350,
+  "latex": {
+    "documentclass": "article",
+    "classOptions": ["12pt", "letterpaper"],
+    "blindClassOptions": [],
+    "engine": "pdflatex",
+    "citationPackage": "natbib",
+    "authorYear": true,
+    "bibStyle": "plainnat",
+    "conflictingPackages": ["geometry", "fullpage", "a4wide", "natbib", "biblatex", "cite", "setspace"],
+    "predefinedEnvironments": []
+  },
+  "typst": { "bibStyle": "chicago-author-date" }
+}

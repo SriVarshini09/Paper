@@ -1,0 +1,375 @@
+// PaperForge database schema (PostgreSQL).
+// Table names follow the product spec (snake_case, plural); Prisma models stay PascalCase.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  PRO
+  LAB
+}
+
+enum Engine {
+  latex
+  typst
+}
+
+enum ProjectRole {
+  OWNER
+  EDITOR
+  COMMENTER
+}
+
+// ───────────────────────────── Auth (Better Auth) ─────────────────────────────
+
+model User {
+  id               String   @id
+  name             String
+  email            String   @unique
+  emailVerified    Boolean  @default(false)
+  image            String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  /// Bring-your-own-key: provider name + AES-256-GCM encrypted API key.
+  byokProvider     String?  @map("byok_provider")
+  byokKeyEncrypted String?  @map("byok_key_encrypted")
+
+  sessions        Session[]
+  accounts        Account[]
+  subscription    Subscription?
+  seatAssignments SeatAssignment[]
+  ownedProjects   Project[]        @relation("ProjectOwner")
+  memberships     ProjectMember[]
+  comments        Comment[]
+  aiAuditLogs     AiAuditLog[]
+  aiProposals     AiProposal[]
+  snapshots       Snapshot[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+// ───────────────────────────── Billing ─────────────────────────────
+
+model Subscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique @map("user_id")
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan                 Plan      @default(FREE)
+  /// Mirrors Stripe subscription status (active, trialing, past_due, canceled, ...).
+  status               String    @default("active")
+  stripeCustomerId     String?   @unique @map("stripe_customer_id")
+  stripeSubscriptionId String?   @unique @map("stripe_subscription_id")
+  stripePriceId        String?   @map("stripe_price_id")
+  seats                Int       @default(1)
+  aiCreditsMonthly     Int       @map("ai_credits_monthly")
+  aiCreditsUsed        Int       @default(0) @map("ai_credits_used")
+  creditsPeriodStart   DateTime  @default(now()) @map("credits_period_start")
+  currentPeriodEnd     DateTime? @map("current_period_end")
+  cancelAtPeriodEnd    Boolean   @default(false) @map("cancel_at_period_end")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  seatAssignments SeatAssignment[]
+
+  @@map("subscriptions")
+}
+
+/// Lab plan seats: members share the owner's plan and pooled AI credits.
+model SeatAssignment {
+  id             String       @id @default(cuid())
+  subscriptionId String       @map("subscription_id")
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  email          String
+  userId         String?      @map("user_id")
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@unique([subscriptionId, email])
+  @@index([email])
+  @@map("seat_assignments")
+}
+
+/// Processed Stripe webhook events (idempotency).
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now()) @map("processed_at")
+
+  @@map("stripe_events")
+}
+
+// ───────────────────────────── Projects ─────────────────────────────
+
+model Project {
+  id             String   @id @default(cuid())
+  title          String
+  ownerId        String   @map("owner_id")
+  owner          User     @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  venueId        String   @default("arxiv") @map("venue_id")
+  /// Rulebook JSON for venue_id = "custom" (built from a CFP / guideline document).
+  customRulebook Json?    @map("custom_rulebook")
+  engine         Engine   @default(latex)
+  /// pdflatex | xelatex | lualatex (LaTeX projects only)
+  latexEngine    String   @default("pdflatex") @map("latex_engine")
+  mainFile       String   @default("main.tex") @map("main_file")
+  blindMode      Boolean  @default(false) @map("blind_mode")
+  /// Structured front matter: { authors: [{name, affiliation, email}], keywords: [] }
+  metadata       Json?
+  /// Result of the most recent compile: pages, page size, fonts, diagnostics, PDF storage key.
+  lastCompile    Json?    @map("last_compile")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  files             ProjectFile[]
+  citations         Citation[]
+  complianceReports ComplianceReport[]
+  aiAuditLogs       AiAuditLog[]
+  aiProposals       AiProposal[]
+  members           ProjectMember[]
+  invites           ProjectInvite[]
+  comments          Comment[]
+  snapshots         Snapshot[]
+
+  @@index([ownerId])
+  @@map("projects")
+}
+
+model ProjectFile {
+  id         String   @id @default(cuid())
+  projectId  String   @map("project_id")
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  path       String
+  /// Text content (null for binary assets, which live in object storage).
+  content    String?
+  storageKey String?  @map("storage_key")
+  mimeType   String   @map("mime_type")
+  size       Int      @default(0)
+  /// Optimistic-concurrency counter, bumped on every write.
+  version    Int      @default(1)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([projectId, path])
+  @@map("project_files")
+}
+
+model Citation {
+  id         String    @id @default(cuid())
+  projectId  String    @map("project_id")
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  citeKey    String    @map("cite_key")
+  doi        String?
+  arxivId    String?   @map("arxiv_id")
+  openalexId String?   @map("openalex_id")
+  s2Id       String?   @map("s2_id")
+  title      String
+  /// ["Last, First", ...]
+  authors    Json
+  year       Int?
+  venue      String?
+  url        String?
+  bibtex     String
+  abstract   String?
+  /// openalex | arxiv | crossref | semanticscholar | bibfile | pdf
+  source     String
+  /// True only when metadata was fetched from an authoritative API by identifier.
+  verified   Boolean   @default(false)
+  verifiedAt DateTime? @map("verified_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@unique([projectId, citeKey])
+  @@index([projectId, doi])
+  @@map("citations")
+}
+
+model ComplianceReport {
+  id         String   @id @default(cuid())
+  projectId  String   @map("project_id")
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  venueId    String   @map("venue_id")
+  score      Int
+  /// pass | warning | fail
+  verdict    String
+  checksJson Json     @map("checks_json")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([projectId, createdAt])
+  @@map("compliance_reports")
+}
+
+/// A reviewable AI edit. Nothing is written to project files until hunks are accepted.
+model AiProposal {
+  id             String    @id @default(cuid())
+  projectId      String    @map("project_id")
+  project        Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId         String    @map("user_id")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filePath       String    @map("file_path")
+  baseVersion    Int       @map("base_version")
+  actionType     String    @map("action_type")
+  section        String?
+  instruction    String?
+  provider       String
+  model          String
+  originalText   String    @map("original_text")
+  proposedText   String    @map("proposed_text")
+  /// Hunk[] computed server-side.
+  hunks          Json
+  /// Guardrail findings (e.g. stripped unverified citations).
+  warnings       Json
+  /// [{ key, doi, url, title }] citations the proposal relies on.
+  citationsUsed  Json      @map("citations_used")
+  /// New verified citations to add to the library if accepted (wizard / literature drafting).
+  newCitations   Json?     @map("new_citations")
+  /// Files created if accepted, e.g. a generated chart SVG: [{ path, content, mimeType }].
+  extraFiles     Json?     @map("extra_files")
+  /// pending | applied | partial | rejected | stale
+  status         String    @default("pending")
+  creditsCharged Int       @default(0) @map("credits_charged")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  decidedAt      DateTime? @map("decided_at")
+
+  @@index([projectId, status])
+  @@map("ai_proposals")
+}
+
+model AiAuditLog {
+  id            String   @id @default(cuid())
+  projectId     String   @map("project_id")
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId        String   @map("user_id")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  proposalId    String?  @map("proposal_id")
+  /// grammar | rewrite | draft | table | chart | equation | literature_search | review | fix_error | outline
+  actionType    String   @map("action_type")
+  section       String?
+  provider      String
+  model         String
+  accepted      Boolean
+  hunksAccepted Int      @default(0) @map("hunks_accepted")
+  hunksTotal    Int      @default(0) @map("hunks_total")
+  details       Json?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([projectId, createdAt])
+  @@map("ai_audit_logs")
+}
+
+model ProjectMember {
+  id        String      @id @default(cuid())
+  projectId String      @map("project_id")
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String      @map("user_id")
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      ProjectRole
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@unique([projectId, userId])
+  @@map("project_members")
+}
+
+/// Pending share for someone without an account (claimed after verified sign-in).
+model ProjectInvite {
+  id        String      @id @default(cuid())
+  projectId String      @map("project_id")
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  email     String
+  role      ProjectRole
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@unique([projectId, email])
+  @@index([email])
+  @@map("project_invites")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  projectId String   @map("project_id")
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId  String?  @map("parent_id")
+  /// Source anchor
+  filePath  String?  @map("file_path")
+  line      Int?
+  /// PDF anchor (page is 1-based; x/y are 0..1 fractions of the page box)
+  pdfPage   Int?     @map("pdf_page")
+  pdfX      Float?   @map("pdf_x")
+  pdfY      Float?   @map("pdf_y")
+  body      String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([projectId, createdAt])
+  @@map("comments")
+}
+
+model Snapshot {
+  id        String   @id @default(cuid())
+  projectId String   @map("project_id")
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String
+  /// [{ path, content?, storageKey?, mimeType, size }]
+  files     Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([projectId, createdAt])
+  @@map("snapshots")
+}
