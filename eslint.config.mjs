@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated or vendored files
+    "public/pdf.worker.min.mjs",
+    "coverage/**",
+    "test-results/**",
+    ".data/**",
   ]),
 ]);
 
